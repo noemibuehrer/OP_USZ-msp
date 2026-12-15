@@ -166,3 +166,19 @@ stages:
       hash: md5
       md5: 8996087c48971f007ba3b0ba0f276eef
       size: 47028
+  volume-analysis:
+    cmd: "python volume_analysis/msp_volumes.py --start=0\n"
+    deps:
+    - path: msp_pipeline/metrics/metrics.csv
+      hash: md5
+      md5: cc357b97455fb1cdc449504f70454840
+      size: 551744
+    - path: volume_analysis/msp_volumes.py
+      hash: md5
+      md5: f59942e61d1427571026a2fd7d7b6b70
+      size: 3904
+    outs:
+    - path: volume_analysis/msp_performance_assessment.pdf
+      hash: md5
+      md5: 5cbff0ad6e9ae467aad6c6a041f23b5e
+      size: 24041

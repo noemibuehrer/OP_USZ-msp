@@ -25,6 +25,16 @@ stages:
       - msp_pipeline/metrics/metrics.csv
       - msp_pipeline/metrics/metrics_failures.csv
   
+  volume-analysis:
+    cmd: >
+      python volume_analysis/msp_volumes.py
+      --start=0
+    deps:
+      - volume_analysis/msp_volumes.py
+      - msp_pipeline/metrics/metrics.csv
+    outs:
+      - volume_analysis/msp_performance_assessment.pdf
+  
   export-first-start:
     cmd: >
       python scripts/export_first_start.py

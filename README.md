@@ -61,7 +61,8 @@ Please refer to the respective link for installation instructions.
 
 
 ### Outputs
-The pipeline will generate a `metrics.csv` file in the `msp_pipeline/metrics` directory containing the metrics related to the detected MSP. The stage `export-first-start` in `dvc.yaml` reformats this metrics file to `metrics_first_start.csv` which only contains the first starts of the optimisation, in case of multiple starts. In `msp_pipeline/results` one directory per patient is generated, storing the MSP parameters among other information.
+The pipeline will generate a `metrics.csv` file in the `msp_pipeline/metrics` directory containing the metrics related to the detected MSP. The stage `export-first-start` in `dvc.yaml` reformats this metrics file to `msp_features.csv` which only contains the first starts of the optimisation, in case of multiple starts. In `msp_pipeline/results` one directory per patient is generated, storing the MSP parameters among other information.
+The stage `volume-analysis` runs the script `volume_analysis/msp_volumes.py`, which assesses the performance of the MSP detection. For the mandible and the spinal cord, it divides the smaller by the larger of the two volumes on either side of the detected MSP, using only the slices considered for the detection. A ratio close to 1 means that the MSP splits the structure symmetrically. The histograms of the ratios over all patients are saved to `volume_analysis/msp_performance_assessment.pdf`.
 
 ### Analysis notebooks
 The notebooks in `multistart/`, `midext_discrepancy/` and `view_patient.ipynb` document the analyses for our publication. They require the non-public planning CT scans and structure masks of our cohort, or results derived from them (the pipeline outputs in `msp_pipeline/results` and `msp_pipeline/metrics`, and for `midext_discrepancy/` the 2021-USZ-oropharynx table with the algorithmically assessed midline extension added). They therefore cannot be re-run without access to this data and are included for transparency.
@@ -88,6 +89,7 @@ The notebooks in `multistart/`, `midext_discrepancy/` and `view_patient.ipynb` d
 │   │                           optimisation is kept.
 │   └── fix_gtv_affine.py       <- In our dataset some GTVp masks were saved with identity affine.
 │                               This script copies the CT's qform/sform onto those masks.
+├── volume_analysis             <- Analysis of anatomical volumes split by detected MSP.
 │
 ├── pyproject.toml              <- Project configuration file with package metadata and 
 │                               configuration for tools like ruff.

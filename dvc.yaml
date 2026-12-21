@@ -44,4 +44,5 @@ stages:
       - scripts/export_first_start.py
       - msp_pipeline/metrics/metrics.csv
     outs:
-      - msp_pipeline/metrics/msp_features.csv
+      - msp_pipeline/metrics/msp_features.csv:
+          cache: false
